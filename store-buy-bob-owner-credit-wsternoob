@@ -101,7 +101,7 @@ local Slider = Tab:Slider({
     Value = {
         Min = 16,
         Max = 200,
-        Default = 70,
+        Default = 16,
     },
 
     Callback = function(value)
