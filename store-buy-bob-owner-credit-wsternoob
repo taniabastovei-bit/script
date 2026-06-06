@@ -1,0 +1,116 @@
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+local Window = WindUI:CreateWindow({
+    Title = "rain sky",
+    Icon = "door-open", -- lucide icon
+    Author = "wsternoob",
+    Folder = "dumbhub",
+    
+    -- ↓ This all is Optional. You can remove it.
+    Size = UDim2.fromOffset(580, 460),
+    MinSize = Vector2.new(560, 350),
+    MaxSize = Vector2.new(850, 560),
+    ToggleKey = Enum.KeyCode.LeftShift,
+    Transparent = true,
+    Theme = "Dark",
+    Resizable = true,
+    SideBarWidth = 200,
+    BackgroundImageTransparency = 0.42,
+    HideSearchBar = true,
+    ScrollBarEnabled = false,
+    
+    -- ↓ Optional. You can remove it.
+    --[[ You can set 'rbxassetid://' or video to Background.
+        'rbxassetid://':
+            Background = "rbxassetid://18295423702", -- rbxassetid
+        Video:
+            Background = "video:YOUR-RAW-LINK-TO-VIDEO.webm", -- video 
+    --]]
+    
+    -- ↓ Optional. You can remove it.
+    User = {
+        Enabled = true,
+        Anonymous = true,
+        Callback = function()
+            print("clicked")
+        end,
+    },
+    
+    --       remove this all, 
+    -- !  ↓  if you DON'T need the key system
+    KeySystem = { 
+        -- ↓ Optional. You can remove it.
+        Key = { "basickey", "adminkey" },
+        
+        Note = "very easy key",
+        
+        -- ↓ Optional. You can remove it.
+        Thumbnail = {
+            Image = "rbxassetid://2120318685",
+            Title = "GET KEY FOR COOL SCRIPTS",
+        },
+        
+        -- ↓ Optional. You can remove it.
+        URL = "https://pastebin.com/raw/MYDj4BVV",
+        
+        -- ↓ Optional. You can remove it.
+        SaveKey = false, -- automatically save and load the key.
+        
+        -- ↓ Optional. You can remove it.
+        -- API = {} ← Services. Read about it below ↓
+    },
+})local Tab = Window:Tab({
+    Title = "fly+esp",
+    Icon = "bird", -- optional
+    Locked = false,
+})local Button = Tab:Button({
+    Title = "fly gui",
+    Desc = "not me gui credit to creator",
+    Locked = false,
+    Callback = function()
+    loadstring(game:HttpGet("https://pastebin.com/raw/TV83kUPv", true))()
+    end
+})local Button = Tab:Button({
+    Title = "esp",
+    Desc = "NOT ME GUI AGAIN CREDIT OF CREATOR",
+    Locked = false,
+    Callback = function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Yahahahau/Ultimate-Esp-v1/refs/heads/main/Ultimate%20esp%20v1.lua"))()
+    end
+})WindUI:Notify({
+    Title = "esp working",
+    Content = "good",
+    Duration = 5, -- 3 seconds
+    Icon = "poop",
+})local Tab = Window:Tab({
+    Title = "me own scripts",
+    Icon = "house", -- optional
+    Locked = false,
+})local Button = Tab:Button({
+    Title = "ESP",
+    Desc = "cool esp working good",
+    Locked = false,
+    Callback = function()
+    loadstring(game:HttpGet("https://pastebin.com/raw/LnVTa9vj"))()
+    end
+})local player = game.Players.LocalPlayer
+
+local Slider = Tab:Slider({
+    Title = "Speed",
+    Desc = "Change walk speed",
+    Step = 1,
+    Value = {
+        Min = 16,
+        Max = 200,
+        Default = 70,
+    },
+
+    Callback = function(value)
+        local char = player.Character
+        if not char then return end
+
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if not hum then return end
+
+        hum.WalkSpeed = value
+    end
+})
